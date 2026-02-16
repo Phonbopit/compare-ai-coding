@@ -1,0 +1,12 @@
+---
+import ProductGalleryIsland from '../islands/ProductGallery';
+
+interface Props {
+  images: string[];
+  name: string;
+}
+
+const { images, name } = Astro.props;
+---
+
+<ProductGalleryIsland client:load images={images} name={name} />

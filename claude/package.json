@@ -1,0 +1,22 @@
+{
+  "name": "astroshop",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^4.0.0",
+    "@nanostores/persistent": "^0.10.2",
+    "@nanostores/preact": "^0.5.2",
+    "astro": "^5.0.0",
+    "nanostores": "^0.11.3",
+    "preact": "^10.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

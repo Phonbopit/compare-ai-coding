@@ -1,0 +1,23 @@
+{
+  "name": "ecommerce-ui",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^4.0.0",
+    "@nanostores/persistent": "^0.10.0",
+    "@nanostores/preact": "^0.5.0",
+    "astro": "^5.0.0",
+    "nanostores": "^0.11.0",
+    "preact": "^10.24.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.0"
+  }
+}

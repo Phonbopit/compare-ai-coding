@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: oklch(97.7% 0.009 142.5);
+  --color-primary-100: oklch(95.2% 0.026 142.5);
+  --color-primary-200: oklch(90.5% 0.053 148.1);
+  --color-primary-300: oklch(84.5% 0.091 148.1);
+  --color-primary-400: oklch(75.8% 0.137 148.1);
+  --color-primary-500: oklch(63.7% 0.194 149.5);
+  --color-primary-600: oklch(52.7% 0.154 150.1);
+  --color-primary-700: oklch(43.7% 0.118 150.1);
+  --color-primary-800: oklch(37.5% 0.092 150.1);
+  --color-primary-900: oklch(32.8% 0.072 150.1);
+  --color-primary-950: oklch(23.9% 0.048 148.1);
+
+  --color-slate-50: oklch(98.4% 0.003 247);
+  --color-slate-100: oklch(96.8% 0.007 247);
+  --color-slate-200: oklch(92.9% 0.013 255);
+  --color-slate-300: oklch(86.9% 0.022 252);
+  --color-slate-400: oklch(70.4% 0.04 256);
+  --color-slate-500: oklch(55.4% 0.046 257);
+  --color-slate-600: oklch(44.6% 0.043 257);
+  --color-slate-700: oklch(37.2% 0.044 257);
+  --color-slate-800: oklch(27.9% 0.041 260);
+  --color-slate-900: oklch(20.8% 0.042 264);
+  --color-slate-950: oklch(12.9% 0.042 264);
+
+  --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

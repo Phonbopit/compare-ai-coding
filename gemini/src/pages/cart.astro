@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CartItems from "../components/Cart/CartItems";
+---
+
+<BaseLayout title="Shopping Bag" description="View and manage the items in your shopping bag.">
+  <div class="container mx-auto px-4 py-16 md:py-24 min-h-[60vh]">
+    <CartItems client:load />
+  </div>
+</BaseLayout>

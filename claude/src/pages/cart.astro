@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CartView from "../components/CartView.tsx";
+---
+
+<Layout title="Cart — AstroShop">
+  <div class="mx-auto max-w-(--container-max) px-4 py-8 sm:px-6 lg:px-8">
+    <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">Shopping Cart</h1>
+    <div class="mt-8">
+      <CartView client:load />
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import ProductCard from "../components/Product/ProductCard.astro";
+import { products } from "../data/products";
+---
+
+<BaseLayout title="Home">
+  <Hero />
+  
+  <section id="products" class="py-24 container mx-auto px-4">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+      <div>
+        <h2 class="text-3xl font-serif italic mb-2">The Collection</h2>
+        <p class="text-xs uppercase tracking-[0.3em] text-gray-500">Essential pieces for the modern home</p>
+      </div>
+      <div class="mt-4 md:mt-0 text-xs uppercase tracking-widest text-gray-400">
+        Showing {products.length} Products
+      </div>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
+      {products.map((product) => (
+        <ProductCard product={product} />
+      ))}
+    </div>
+  </section>
+  
+  <section class="bg-primary text-white py-24">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-4xl font-serif mb-8 italic">Quality without compromise.</h2>
+      <p class="max-w-2xl mx-auto text-gray-400 text-sm uppercase tracking-[0.2em] leading-relaxed mb-12">
+        We believe in buying less but buying better. Each piece in our collection is chosen for its enduring quality and aesthetic harmony.
+      </p>
+      <div class="flex justify-center space-x-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-700">
+        <span class="text-xs uppercase tracking-widest">Handmade</span>
+        <span class="text-xs uppercase tracking-widest">Sustainable</span>
+        <span class="text-xs uppercase tracking-widest">Timeless</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

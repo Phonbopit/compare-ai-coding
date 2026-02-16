@@ -1,0 +1,26 @@
+---
+import HeaderCartCount from '../islands/HeaderCartCount';
+
+interface Props {
+  pathname: string;
+}
+
+const { pathname } = Astro.props;
+
+const linkClass = (href: string) =>
+  `rounded-pill px-4 py-2 text-sm font-semibold transition-colors ${pathname === href ? 'bg-accent text-white' : 'text-ink hover:bg-surface'}`;
+---
+
+<header class="sticky top-0 z-20 border-b border-line/80 bg-canvas/90 backdrop-blur">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4">
+    <a href="/" class="font-display text-2xl tracking-tight">Northstar Goods</a>
+
+    <nav class="flex items-center gap-1">
+      <a class={linkClass('/')} href="/">Home</a>
+      <a class={linkClass('/cart')} href="/cart">
+        Cart
+        <HeaderCartCount client:load />
+      </a>
+    </nav>
+  </div>
+</header>

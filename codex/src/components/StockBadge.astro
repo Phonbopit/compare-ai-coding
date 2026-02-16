@@ -1,0 +1,21 @@
+---
+import { stockLabel } from '../lib/inventory';
+
+interface Props {
+  inventoryCount: number;
+}
+
+const { inventoryCount } = Astro.props;
+const stock = stockLabel(inventoryCount);
+
+const toneClass =
+  stock.tone === 'out'
+    ? 'bg-danger/10 text-danger border-danger/25'
+    : stock.tone === 'low'
+      ? 'bg-amber-100 text-amber-800 border-amber-300'
+      : 'bg-emerald-100 text-emerald-800 border-emerald-300';
+---
+
+<span class={`inline-flex items-center rounded-pill border px-3 py-1 text-xs font-semibold tracking-wide ${toneClass}`}>
+  {stock.text}
+</span>

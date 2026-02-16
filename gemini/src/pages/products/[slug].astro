@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductPurchase from "../../components/Product/ProductPurchase";
+import { products } from "../../data/products";
+
+export async function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+---
+
+<BaseLayout title={product.name} description={product.description}>
+  <div class="container mx-auto px-4 py-16 md:py-24">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
+      {/* Product Image */}
+      <div class="bg-secondary aspect-[4/5] overflow-hidden">
+        <img 
+          src={product.images[0]} 
+          alt={product.name}
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      {/* Product Info */}
+      <div class="flex flex-col justify-center max-w-lg">
+        <nav class="flex text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-8 space-x-2">
+          <a href="/" class="hover:text-primary transition-colors">Shop</a>
+          <span>/</span>
+          <span class="text-primary">{product.name}</span>
+        </nav>
+        
+        <ProductPurchase client:load product={product} />
+        
+        <div class="mt-12 pt-12 border-t border-gray-100 space-y-6">
+          <details class="group">
+            <summary class="flex justify-between items-center cursor-pointer list-none text-xs uppercase tracking-widest font-medium">
+              Details & Fit
+              <span class="group-open:rotate-45 transition-transform duration-300">+</span>
+            </summary>
+            <p class="mt-4 text-sm text-gray-500 leading-relaxed font-light">
+              Crafted with precision and attention to detail. This piece represents our commitment to quality materials and timeless silhouettes. Regular fit, true to size.
+            </p>
+          </details>
+          
+          <details class="group">
+            <summary class="flex justify-between items-center cursor-pointer list-none text-xs uppercase tracking-widest font-medium">
+              Shipping & Returns
+              <span class="group-open:rotate-45 transition-transform duration-300">+</span>
+            </summary>
+            <p class="mt-4 text-sm text-gray-500 leading-relaxed font-light">
+              Complimentary standard shipping on all orders. Returns accepted within 14 days of delivery.
+            </p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

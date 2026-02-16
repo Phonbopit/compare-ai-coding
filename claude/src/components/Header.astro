@@ -1,0 +1,17 @@
+---
+import CartCount from "./CartCount.tsx";
+---
+
+<header class="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-md">
+  <div class="mx-auto flex max-w-(--container-max) items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="text-xl font-bold tracking-tight text-brand-700">
+      AstroShop
+    </a>
+    <nav class="flex items-center gap-6">
+      <a href="/" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">
+        Home
+      </a>
+      <CartCount client:load />
+    </nav>
+  </div>
+</header>

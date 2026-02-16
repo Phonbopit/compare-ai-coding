@@ -1,0 +1,37 @@
+---
+import type { Product } from '../data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const formattedPrice = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: product.currency,
+}).format(product.price_cents / 100);
+---
+
+<div class="group">
+  <a href={`/products/${product.slug}`} class="block overflow-hidden bg-secondary aspect-[4/5] relative">
+    <img 
+      src={product.images[0]} 
+      alt={product.name}
+      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+    {product.inventory_count === 0 && (
+      <div class="absolute inset-0 bg-white/60 flex items-center justify-center">
+        <span class="text-xs uppercase tracking-[0.2em] font-medium">Sold Out</span>
+      </div>
+    )}
+  </a>
+  <div class="mt-4 flex justify-between items-start">
+    <div>
+      <h3 class="text-sm uppercase tracking-wider font-medium">
+        <a href={`/products/${product.slug}`}>{product.name}</a>
+      </h3>
+      <p class="text-xs text-gray-500 mt-1 uppercase tracking-widest">{product.variants.length} Variants</p>
+    </div>
+    <span class="text-sm font-light italic">{formattedPrice}</span>
+  </div>
+</div>

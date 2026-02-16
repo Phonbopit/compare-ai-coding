@@ -1,0 +1,14 @@
+---
+import Hero from '../components/Hero.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { featuredProducts } from '../data/products';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Northstar Goods | Everyday Essentials">
+  <Hero />
+
+  <div id="featured" class="scroll-mt-24">
+    <ProductGrid title="Featured Products" products={featuredProducts} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ImageGallery from "../../components/ImageGallery.tsx";
+import ProductDetail from "../../components/ProductDetail.tsx";
+import { products, type Product } from "../../data/products";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<Layout title={`${product.name} — AstroShop`}>
+  <div class="mx-auto max-w-(--container-max) px-4 py-8 sm:px-6 lg:px-8">
+    {/* Breadcrumb */}
+    <nav class="mb-8 text-sm text-gray-500">
+      <a href="/" class="hover:text-brand-600 transition-colors">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-900">{product.name}</span>
+    </nav>
+
+    <div class="grid gap-8 md:gap-12 lg:grid-cols-2">
+      <ImageGallery client:visible images={product.images} alt={product.name} />
+      <ProductDetail client:load product={product} />
+    </div>
+  </div>
+</Layout>

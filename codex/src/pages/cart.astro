@@ -1,0 +1,10 @@
+---
+import CartSummary from '../components/CartSummary.astro';
+import CartItems from '../islands/CartItems';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Your Cart | Northstar Goods">
+  <CartSummary subtitle="Review items, update quantities, and see your subtotal before checkout." />
+  <CartItems client:load />
+</BaseLayout>

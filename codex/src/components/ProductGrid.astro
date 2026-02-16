@@ -1,0 +1,22 @@
+---
+import type { Product } from '../data/products';
+import ProductCard from './ProductCard.astro';
+
+interface Props {
+  products: Product[];
+  title: string;
+}
+
+const { products, title } = Astro.props;
+---
+
+<section class="mx-auto w-full max-w-6xl px-5 pb-20">
+  <div class="mb-8 flex items-end justify-between gap-3">
+    <h2 class="font-display text-3xl sm:text-4xl">{title}</h2>
+    <a href="/" class="text-sm font-semibold text-muted underline-offset-4 hover:underline">Refresh picks</a>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {products.map((product) => <ProductCard product={product} />)}
+  </div>
+</section>

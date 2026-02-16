@@ -1,0 +1,20 @@
+---
+import CartIcon from "./Cart/CartIcon";
+---
+
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-secondary">
+  <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+    <a href="/" class="text-2xl font-serif tracking-widest text-primary">AESTHETE</a>
+    
+    <nav class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-widest">
+      <a href="/" class="hover:text-accent transition-colors">Home</a>
+      <a href="/#products" class="hover:text-accent transition-colors">Shop</a>
+    </nav>
+    
+    <div class="flex items-center space-x-4">
+      <a href="/cart" class="relative p-2 hover:text-accent transition-colors">
+        <CartIcon client:load />
+      </a>
+    </div>
+  </div>
+</header>
